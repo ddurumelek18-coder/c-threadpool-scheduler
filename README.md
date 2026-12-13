@@ -4,7 +4,7 @@ A lightweight, deadlock-safe **POSIX Thread Pool** and **Min-Heap Delayed Task S
 
 ## Key Features
 
-- **Min-Heap Priority Queue ($O(\log n)$):** Orders scheduled tasks by monotonic execution timestamp (`run_at_ms`) while preserving FIFO order for equal timestamps via sequence numbers.
+- **Min-Heap Priority Queue (O(\log n):** Orders scheduled tasks by monotonic execution timestamp (`run_at_ms`) while preserving FIFO order for equal timestamps via sequence numbers.
 - **Self-Deadlock Prevention:** Worker threads release the pool mutex before invoking user task callbacks, allowing running tasks to safely submit nested sub-tasks (`recursive submit`).
 - **Zero Busy-Waiting:** Uses `pthread_cond_timedwait` paired with monotonic clocks (`CLOCK_MONOTONIC` / `GetTickCount64`) so worker threads sleep until the earliest task deadline or new task arrival.
 - **Graceful & Immediate Shutdown:** Supports draining all queued tasks (`SHUTDOWN_GRACEFUL`) or cancelling pending tasks immediately (`SHUTDOWN_IMMEDIATE`), performing `pthread_join` outside the critical section.
